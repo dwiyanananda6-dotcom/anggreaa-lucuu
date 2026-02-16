@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+
+<!-- WAJIB biar pas di HP -->
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untuk Kamu yang Paling Cantik ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    font-family: 'Comic Sans MS', cursive;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* biar konten selalu di tengah layar */
+.content {
+    position: relative;
+    z-index: 2;
+    padding: 10vh 5vw;
+}
+
+h1 {
+    font-size: 7vw;
+}
+
+h2 {
+    font-size: 5vw;
+}
+
+p {
+    font-size: 4.5vw;
+    line-height: 1.6;
+}
+
+h1, h2, p {
+    color: white;
+}
+
+/* tombol responsif */
+button {
+    padding: 14px 30px;
+    font-size: 4.5vw;
+    max-width: 90%;
+    border: none;
+    border-radius: 30px;
+    background-color: #ff4da6;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 15px rgba(255,77,166,0.8);
+}
+
+button:hover {
+    background-color: #ff1a8c;
+    transform: scale(1.05);
+}
+
+/* foto auto pas di HP */
+.photo-section img {
+    width: 80vw;
+    max-width: 260px;
+    border-radius: 20px;
+    margin: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+/* animasi jatuh */
+.falling {
+    position: fixed;
+    top: -50px;
+    animation: fall linear forwards;
+    z-index: 1;
+    pointer-events: none;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(120vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* KHUSUS layar besar (laptop/PC) */
+@media (min-width: 768px) {
+    h1 { font-size: 48px; }
+    h2 { font-size: 32px; }
+    p { font-size: 20px; }
+    button { font-size: 18px; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIK -->
+<audio id="music" loop autoplay muted>
+    <source src="lagu.mp3.mp3" type="audio/mpeg">
+</audio>
+
+<div class="content">
+    <h1 id="title">Hai sayanggggggggg 😆❤️</h1>
+    <p id="text">
+        Aku tau aku nyebelin 😔<br>
+        Tapi kamu lebih nyebelin…<br>
+        👉 ahahhah maafin akuu yaa sayanggg lopploppp dekkkk 😝💕
+    </p>
+
+    <button onclick="changeToRoses()">Klik akuuu sayanggg 😆</button>
+
+    <div class="photo-section">
+        <h2>WANITAAA TERCANTIKKK 📸❤️</h2>
+        <img src="foto.jpg.jpeg">
+        <img src="foto.jpg1.jpeg">
+        <img src="foto.jpg2.png">
+    </div>
+</div>
+
+<script>
+let heartInterval;
+let roseInterval;
+
+// ❤️ hujan hati
+function startHearts() {
+    heartInterval = setInterval(() => {
+        for (let i = 0; i < 5; i++) createFalling("❤️");
+    }, 150);
+}
+
+function createFalling(symbol) {
+    let item = document.createElement("div");
+    item.className = "falling";
+    item.innerHTML = symbol;
+    item.style.left = Math.random() * 100 + "vw";
+    item.style.fontSize = (Math.random() * 30 + 20) + "px";
+    item.style.animationDuration = (Math.random() * 3 + 2) + "s";
+    document.body.appendChild(item);
+    setTimeout(() => item.remove(), 5000);
+}
+
+// 🌹 setelah klik
+function changeToRoses() {
+    clearInterval(heartInterval);
+
+    document.getElementById("title").innerText = "YEAYYY 😆❤️";
+    document.getElementById("text").innerHTML =
+        "Makasih udah maafin aku 🥰<br>" +
+        "Aku janji bakal lebih sabar…<br>" +
+        "walaupun kamu tetep lucu pas marah 😝💗";
+
+    const music = document.getElementById("music");
+    music.muted = false;
+    music.play();
+
+    roseInterval = setInterval(() => {
+        for (let i = 0; i < 8; i++) createFalling("🌹");
+    }, 120);
+}
+
+startHearts();
+</script>
+
+</body>
+</html>
